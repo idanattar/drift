@@ -55,8 +55,9 @@ summary::-webkit-details-marker{display:none}
 .viewer{position:relative;height:clamp(440px,62vh,700px);border-radius:24px;overflow:hidden;border:1px solid #242B30;background:#0c0f11;touch-action:pan-y}
 .viewer canvas{display:block;width:100%;height:100%;cursor:grab}
 .vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9AA4AA;font-size:14px}
-.ctl{position:absolute;left:16px;bottom:16px;width:min(340px,calc(100% - 32px));background:rgba(18,22,25,.86);backdrop-filter:blur(10px);border:1px solid #242B30;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ctl{margin-top:14px;background:#14181B;border:1px solid #242B30;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px 24px;align-items:center}
+.ctl .bar{grid-column:1/-1}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .btns button{min-height:44px;border-radius:12px;border:1px solid #2c343a;background:#1a2024;color:#F3F1EC;font:600 15px Inter,sans-serif;cursor:pointer}
 .btns button:hover{border-color:#44505a}
 .btns button:focus-visible,.ctl input:focus-visible{outline:2px solid #FFB547;outline-offset:2px}
@@ -72,7 +73,8 @@ summary::-webkit-details-marker{display:none}
 .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:rgba(241,238,232,.45)}
 .specs{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;font-size:16px}
 .specs li{border-top:1px solid #242B30;padding-top:12px}.specs span{color:#9AA4AA}
-@media(max-width:600px){.ctl{left:10px;bottom:10px;padding:12px;gap:9px}.tag{font-size:11px}.hint{display:none}}
+@media(max-width:860px){.ctl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{font-size:11px}.hint{display:none}}
 </style>
 <div class="in">
 <div class="head">
@@ -88,6 +90,7 @@ summary::-webkit-details-marker{display:none}
 <div class="tag" id="t-gel">Tissue-gel cushion</div>
 <div class="tag" id="t-mem">Memory capsule</div>
 <div class="tag" id="t-ring">Status ring</div>
+</div>
 <div class="ctl">
 <div class="btns">
 <button id="b-open" class="primary">Open</button>
@@ -98,7 +101,6 @@ summary::-webkit-details-marker{display:none}
 <div><label for="lid"><span>Lid angle</span><span id="lid-v">0°</span></label><input id="lid" type="range" min="0" max="100" value="0"></div>
 <div class="st"><b id="dot"></b><span id="st">Closed · ready</span></div>
 <div class="bar"><span id="prog"></span></div>
-</div>
 </div>
 <ul class="specs">
 <li><b>Tissue-gel cushion</b><br><span>A soft, living-tissue gel that cradles the memory pill at body temperature</span></li>
